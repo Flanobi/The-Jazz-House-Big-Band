@@ -176,7 +176,12 @@ const specialEvents=[{title:"Summer Swing Concert",date:"2026-08-15",time:"7:00 
 */
 const specialEvents=[];
 
-function firstSaturday(year,month){const d=new Date(year,month,1);return new Date(year,month,1+(6-d.getDay()+7)%7)}
+function monthlyDanceDate(year,month){
+  // January 2027 only: the dance is moved from January 2 to January 9.
+  if(year===2027&&month===0)return new Date(2027,0,9);
+  const d=new Date(year,month,1);
+  return new Date(year,month,1+(6-d.getDay()+7)%7);
+}
 function eventObject(date){
   return{
     title:"Monthly Swing Dance",
@@ -189,14 +194,14 @@ function eventObject(date){
   }
 }
 const today=new Date(),year=today.getFullYear(),month=today.getMonth();
-let nextDance=firstSaturday(year,month);
-if(nextDance<new Date(year,month,today.getDate()))nextDance=firstSaturday(month===11?year+1:year,month===11?0:month+1);
-document.getElementById("featuredDate").textContent=nextDance.toLocaleDateString("en-US",{weekday:"long",month:"long",day:"numeric",year:"numeric"});
+let nextDance=monthlyDanceDate(year,month);
+if(nextDance<new Date(year,month,today.getDate()))nextDance=monthlyDanceDate(month===11?year+1:year,month===11?0:month+1);
+document.getElementById("featuredDate").textContent=nextDance.toLocaleDateString("en-US",{weekday:"long",month:"long",day:"numeric",year:"numeric"})+(nextDance.getFullYear()===2027&&nextDance.getMonth()===0?" (rescheduled from January 2)":"");
 document.getElementById("monthHeading").textContent=today.toLocaleDateString("en-US",{month:"long",year:"numeric"});
-document.getElementById("danceDay").textContent=firstSaturday(year,month).getDate();
+document.getElementById("danceDay").textContent=monthlyDanceDate(year,month).getDate();
 
 const recurring=[];
-for(let i=0;i<6;i++){const raw=month+i,y=year+Math.floor(raw/12),m=raw%12;recurring.push(eventObject(firstSaturday(y,m)))}
+for(let i=0;i<6;i++){const raw=month+i,y=year+Math.floor(raw/12),m=raw%12;recurring.push(eventObject(monthlyDanceDate(y,m)))}
 const events=[...recurring,...specialEvents].filter(e=>new Date(e.date+"T23:59:59")>=today).sort((a,b)=>new Date(a.date)-new Date(b.date));
 const list=document.getElementById("eventList");
 events.slice(0,6).forEach(e=>{const d=new Date(e.date+"T12:00:00"),card=document.createElement("article");card.className="event-card";card.innerHTML=`<div class="event-date"><strong>${d.toLocaleDateString("en-US",{month:"short",day:"numeric"})}</strong><span>${d.getFullYear()}</span></div><div><h3>${e.title}</h3><p>${e.time} · ${e.venue} · ${e.city}</p><p>${e.admission}</p></div><a href="${e.recurring?"#monthly-dance":"contact.html"}" class="button secondary">Details</a>`;list.appendChild(card)});
@@ -204,7 +209,7 @@ events.slice(0,6).forEach(e=>{const d=new Date(e.date+"T12:00:00"),card=document
 const grid=document.getElementById("calendarGrid");
 document.getElementById("calendarTitle").textContent=new Date(year,month,1).toLocaleDateString("en-US",{month:"long",year:"numeric"});
 ["Sun","Mon","Tue","Wed","Thu","Fri","Sat"].forEach(n=>{const x=document.createElement("div");x.className="day-name";x.textContent=n;grid.appendChild(x)});
-const first=new Date(year,month,1).getDay(),days=new Date(year,month+1,0).getDate(),marked=new Set([firstSaturday(year,month).getDate()]);
+const first=new Date(year,month,1).getDay(),days=new Date(year,month+1,0).getDate(),marked=new Set([monthlyDanceDate(year,month).getDate()]);
 specialEvents.forEach(e=>{const d=new Date(e.date+"T12:00:00");if(d.getFullYear()===year&&d.getMonth()===month)marked.add(d.getDate())});
 for(let i=0;i<first;i++){const x=document.createElement("div");x.className="day";grid.appendChild(x)}
 for(let i=1;i<=days;i++){const x=document.createElement("div");x.className="day"+(marked.has(i)?" event":"");x.textContent=i;grid.appendChild(x)}
