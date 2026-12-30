@@ -23,6 +23,7 @@ header{position:fixed;inset:0 0 auto;z-index:50;background:rgba(9,9,9,.93);borde
 footer{padding:65px 0 30px;background:#050505;border-top:1px solid var(--border)}.footer-grid{display:grid;grid-template-columns:1.3fr .7fr .7fr;gap:3rem}.footer-grid p,.footer-grid a{color:var(--muted);font-size:.9rem}.footer-grid h3{font-family:Cinzel,serif;color:var(--gold2);font-size:1rem;margin-bottom:1rem}.footer-links{list-style:none}.footer-links li{margin-bottom:.65rem}.copyright{margin-top:3rem;padding-top:1.3rem;border-top:1px solid rgba(198,161,91,.18);text-align:center;color:#928c82;font-size:.78rem}
 @media(max-width:950px){.menu{display:block}.nav-links{display:none;position:absolute;top:84px;left:0;width:100%;padding:1rem 5%;background:#090909;flex-direction:column}.nav-links.open{display:flex}.two-col,.dance-card{grid-template-columns:1fr}.past-grid{grid-template-columns:1fr 1fr}.footer-grid{grid-template-columns:1fr 1fr}}
 @media(max-width:700px){.section{padding:78px 0}.nav{min-height:72px}.nav-links{top:72px}.month-event,.event-card{grid-template-columns:1fr}.date,.event-date{text-align:left;border-right:0;border-bottom:1px solid rgba(198,161,91,.25);padding-bottom:1rem}.date b,.date span,.event-date strong,.event-date span{display:inline-block;margin-right:.45rem}.facts{grid-template-columns:1fr}.dance-copy,.facts{padding:2rem}.calendar-box{overflow-x:auto;padding:1rem}.calendar-grid{min-width:650px}.past-grid,.footer-grid{grid-template-columns:1fr}.button{width:100%}}
+#monthly-dance{scroll-margin-top:84px}
 </style>
 </head>
 <body>
@@ -86,7 +87,7 @@ footer{padding:65px 0 30px;background:#050505;border-top:1px solid var(--border)
 <p class="intro">See where you can hear the band this month. New public performances will be added as they are announced.</p>
 <div class="month-box"><div class="month-head"><h3 id="monthHeading">This Month</h3><span>Public Events</span></div>
 <div class="month-event"><div class="date"><b id="danceDay">—</b><span>Saturday</span></div>
-<div><h4>Monthly Swing Dance</h4><p>Live big band music, swing dancing, and a welcoming evening for dancers of every experience level.</p></div><span class="badge">Recurring Event</span></div>
+<div><h4>Monthly Swing Dance</h4><p>Live big band music, swing dancing, and a welcoming evening for dancers of every experience level.</p></div><a href="#monthly-dance" class="badge" aria-label="Recurring event: view monthly swing dance details">Recurring Event</a></div>
 <div class="month-event" id="additionalPerformances"><div class="date"><b>+</b><span>More</span></div>
 <div><h4>Additional Performances</h4><p>More concerts, festivals, and community appearances will be posted as dates are confirmed.</p></div><span class="badge">Check Back Soon</span></div>
 </div></div></section>
