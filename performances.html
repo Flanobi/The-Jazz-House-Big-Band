@@ -87,7 +87,7 @@ footer{padding:65px 0 30px;background:#050505;border-top:1px solid var(--border)
 <div class="month-box"><div class="month-head"><h3 id="monthHeading">This Month</h3><span>Public Events</span></div>
 <div class="month-event"><div class="date"><b id="danceDay">—</b><span>Saturday</span></div>
 <div><h4>Monthly Swing Dance</h4><p>Live big band music, swing dancing, and a welcoming evening for dancers of every experience level.</p></div><span class="badge">Recurring Event</span></div>
-<div class="month-event"><div class="date"><b>+</b><span>More</span></div>
+<div class="month-event" id="additionalPerformances"><div class="date"><b>+</b><span>More</span></div>
 <div><h4>Additional Performances</h4><p>More concerts, festivals, and community appearances will be posted as dates are confirmed.</p></div><span class="badge">Check Back Soon</span></div>
 </div></div></section>
 
@@ -171,10 +171,18 @@ footer{padding:65px 0 30px;background:#050505;border-top:1px solid var(--border)
 const menuButton=document.getElementById("menuButton"),navLinks=document.getElementById("navLinks");
 menuButton.addEventListener("click",()=>{navLinks.classList.toggle("open");menuButton.textContent=navLinks.classList.contains("open")?"✕":"☰"});
 
-/* Add special performances here:
-const specialEvents=[{title:"Summer Swing Concert",date:"2026-08-15",time:"7:00 PM",venue:"Venue Name",city:"Idaho Falls, Idaho",admission:"Free"}];
-*/
-const specialEvents=[];
+// Add one-time performances here. They appear in the event list and calendar.
+const specialEvents=[
+  {
+    title:"New Year's Eve Swing Dance",
+    date:"2026-12-31",
+    time:"8:00 PM – Midnight",
+    venue:"Menan Town Hall",
+    city:"Menan, Idaho",
+    admission:"$10 Individual · $18 Couple · Immediate family of 5: $45 · Family of 6: $54 · Family of 7: $63",
+    description:"A combined event featuring East Idaho Community Big Band and Jazz House Big Band. Enjoy live swing music and dancing, a chocolate fountain, pizza, and beverages. Bring the family or a date."
+  }
+];
 
 function monthlyDanceDate(year,month){
   // January 2027 only: the dance is moved from January 2 to January 9.
@@ -200,11 +208,23 @@ document.getElementById("featuredDate").textContent=nextDance.toLocaleDateString
 document.getElementById("monthHeading").textContent=today.toLocaleDateString("en-US",{month:"long",year:"numeric"});
 document.getElementById("danceDay").textContent=monthlyDanceDate(year,month).getDate();
 
+// List special performances for the current month alongside the monthly dance.
+const additionalPerformances=document.getElementById("additionalPerformances");
+specialEvents.filter(e=>{
+  const d=new Date(e.date+"T12:00:00");
+  return d.getFullYear()===year&&d.getMonth()===month;
+}).sort((a,b)=>a.date.localeCompare(b.date)).forEach(e=>{
+  const d=new Date(e.date+"T12:00:00"),row=document.createElement("div");
+  row.className="month-event";
+  row.innerHTML=`<div class="date"><b>${d.getDate()}</b><span>${d.toLocaleDateString("en-US",{weekday:"long"})}</span></div><div><h4>${e.title}</h4><p>${e.time} · ${e.venue} · ${e.city}</p><p>${e.description||""}</p><p>${e.admission}</p></div><span class="badge">Special Event</span>`;
+  additionalPerformances.parentNode.insertBefore(row,additionalPerformances);
+});
+
 const recurring=[];
 for(let i=0;i<6;i++){const raw=month+i,y=year+Math.floor(raw/12),m=raw%12;recurring.push(eventObject(monthlyDanceDate(y,m)))}
 const events=[...recurring,...specialEvents].filter(e=>new Date(e.date+"T23:59:59")>=today).sort((a,b)=>new Date(a.date)-new Date(b.date));
 const list=document.getElementById("eventList");
-events.slice(0,6).forEach(e=>{const d=new Date(e.date+"T12:00:00"),card=document.createElement("article");card.className="event-card";card.innerHTML=`<div class="event-date"><strong>${d.toLocaleDateString("en-US",{month:"short",day:"numeric"})}</strong><span>${d.getFullYear()}</span></div><div><h3>${e.title}</h3><p>${e.time} · ${e.venue} · ${e.city}</p><p>${e.admission}</p></div><a href="${e.recurring?"#monthly-dance":"contact.html"}" class="button secondary">Details</a>`;list.appendChild(card)});
+events.slice(0,6).forEach(e=>{const d=new Date(e.date+"T12:00:00"),card=document.createElement("article");card.className="event-card";card.innerHTML=`<div class="event-date"><strong>${d.toLocaleDateString("en-US",{month:"short",day:"numeric"})}</strong><span>${d.getFullYear()}</span></div><div><h3>${e.title}</h3><p>${e.time} · ${e.venue} · ${e.city}</p>${e.description?`<p>${e.description}</p>`:""}<p>${e.admission}</p></div><a href="${e.recurring?"#monthly-dance":"contact.html"}" class="button secondary">Details</a>`;list.appendChild(card)});
 
 const grid=document.getElementById("calendarGrid");
 document.getElementById("calendarTitle").textContent=new Date(year,month,1).toLocaleDateString("en-US",{month:"long",year:"numeric"});
