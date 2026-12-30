@@ -1,0 +1,173 @@
+/* Shared site header. Keep navigation spacing and breakpoints consistent. */
+.site-header {
+  position: fixed;
+  inset: 0 0 auto 0;
+  width: 100%;
+  z-index: 1000;
+  background: rgba(9, 9, 9, 0.92);
+  border-bottom: 1px solid rgba(198, 161, 91, 0.22);
+  backdrop-filter: blur(14px);
+  box-shadow: 0 10px 35px rgba(0, 0, 0, 0.28);
+}
+
+.site-header .container.nav {
+  width: min(1180px, 90%);
+  max-width: none;
+  min-height: 84px;
+  margin: 0 auto;
+  padding: 0;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2rem;
+}
+
+.site-header .brand {
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0;
+  line-height: 1;
+  font-family: inherit;
+  font-size: inherit;
+  letter-spacing: normal;
+  text-transform: none;
+}
+
+.site-header .brand-main {
+  font-family: "Cinzel", serif;
+  color: #fff;
+  font-size: 1.2rem;
+  font-weight: 700;
+  letter-spacing: 0.16rem;
+  text-transform: uppercase;
+}
+
+.site-header .brand-sub {
+  font-family: "Montserrat", sans-serif;
+  margin-top: 0.45rem;
+  color: var(--gold);
+  font-size: 0.66rem;
+  font-weight: 400;
+  letter-spacing: 0.38rem;
+  text-transform: uppercase;
+}
+
+.site-header .nav-links {
+  display: flex;
+  position: static;
+  width: auto;
+  flex-direction: row;
+  flex-wrap: nowrap;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 1.6rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  background: transparent;
+  border: 0;
+}
+
+.site-header .nav-links li {
+  width: auto;
+}
+
+.site-header .nav-links a {
+  position: relative;
+  display: block;
+  color: var(--cream);
+  font-family: "Montserrat", sans-serif;
+  font-size: 0.76rem;
+  font-weight: 500;
+  letter-spacing: 0.1rem;
+  text-transform: uppercase;
+  padding: 0.45rem 0;
+  white-space: nowrap;
+}
+
+.site-header .nav-links a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -8px;
+  width: 0;
+  height: 1px;
+  background: var(--gold);
+  transition: width 0.25s ease;
+}
+
+.site-header .nav-links a:hover,
+.site-header .nav-links a.active {
+  color: #e0c58a;
+}
+
+.site-header .nav-links a:hover::after,
+.site-header .nav-links a.active::after {
+  width: 100%;
+}
+
+.site-header .menu-button {
+  display: none;
+  flex-shrink: 0;
+  border: 1px solid var(--gold);
+  background: transparent;
+  color: var(--cream);
+  padding: 0.55rem 0.75rem;
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 1.1rem;
+  font-weight: 400;
+  line-height: inherit;
+}
+
+@media (max-width: 1050px) {
+  .site-header .menu-button {
+    display: block;
+  }
+
+  .site-header .nav-links {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    width: 100%;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: flex-start;
+    gap: 0;
+    padding: 1rem 5%;
+    background: #090909;
+    border-bottom: 1px solid var(--border);
+    max-height: calc(100vh - 85px);
+    max-height: calc(100dvh - 85px);
+    overflow-y: auto;
+  }
+
+  .site-header .nav-links.open {
+    display: flex;
+  }
+
+  .site-header .nav-links li {
+    width: 100%;
+  }
+}
+
+@media (max-width: 650px) {
+  .site-header .container.nav {
+    min-height: 72px;
+  }
+
+  .site-header .brand-main {
+    font-size: 0.95rem;
+  }
+
+  .site-header .brand-sub {
+    font-size: 0.55rem;
+  }
+
+  .site-header .nav-links {
+    max-height: calc(100vh - 73px);
+    max-height: calc(100dvh - 73px);
+  }
+}

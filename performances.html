@@ -25,12 +25,13 @@ footer{padding:65px 0 30px;background:#050505;border-top:1px solid var(--border)
 @media(max-width:700px){.section{padding:78px 0}.nav{min-height:72px}.nav-links{top:72px}.month-event,.event-card{grid-template-columns:1fr}.date,.event-date{text-align:left;border-right:0;border-bottom:1px solid rgba(198,161,91,.25);padding-bottom:1rem}.date b,.date span,.event-date strong,.event-date span{display:inline-block;margin-right:.45rem}.facts{grid-template-columns:1fr}.dance-copy,.facts{padding:2rem}.calendar-box{overflow-x:auto;padding:1rem}.calendar-grid{min-width:650px}.past-grid,.footer-grid{grid-template-columns:1fr}.button{width:100%}}
 #monthly-dance{scroll-margin-top:84px}
 </style>
+  <link rel="stylesheet" href="header.css">
 </head>
 <body>
-<header>
+<header class="site-header">
 <div class="container nav">
 <a href="index.html" class="brand"><span class="brand-main">Jazz House</span><span class="brand-sub">Big Band</span></a>
-<button class="menu" id="menuButton" aria-label="Open menu">☰</button>
+<button class="menu menu-button" id="menuButton" type="button" aria-label="Open navigation menu" aria-expanded="false">☰</button>
 <ul class="nav-links" id="navLinks">
 <li><a href="index.html">Home</a></li><li><a href="about.html">About</a></li>
 <li><a href="performances.html" class="active">Performances</a></li>
@@ -170,7 +171,7 @@ footer{padding:65px 0 30px;background:#050505;border-top:1px solid var(--border)
 
 <script>
 const menuButton=document.getElementById("menuButton"),navLinks=document.getElementById("navLinks");
-menuButton.addEventListener("click",()=>{navLinks.classList.toggle("open");menuButton.textContent=navLinks.classList.contains("open")?"✕":"☰"});
+menuButton.addEventListener("click",()=>{const isOpen=navLinks.classList.toggle("open");menuButton.setAttribute("aria-expanded",isOpen);menuButton.textContent=isOpen?"✕":"☰"});
 
 // Add one-time performances here. They appear in the event list and calendar.
 const specialEvents=[
