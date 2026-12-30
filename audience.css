@@ -74,3 +74,7 @@
   .performances-page .hero { padding:118px 0 40px; }
   .performances-page .featured .poster { min-height:230px; }
 }
+
+/* The new landscape photograph gets its full original 3:2 composition. */
+.audience-gallery-feature { grid-column: 1 / -1; width: min(100%, 930px); justify-self: center; }
+.audience-gallery-feature img { aspect-ratio: 3 / 2; height: auto; }
