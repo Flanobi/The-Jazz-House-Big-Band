@@ -1,0 +1,22 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Jazz House Big Band//Public Events//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:2027-01-09@jazzhousebigband.org
+DTSTAMP:20261230T110000Z
+DTSTART:20270110T030000Z
+DTEND:20270110T050000Z
+SUMMARY:January Swing Dance
+LOCATION:American Legion\, 485 Constitution Way\, Idaho Falls\, ID 834
+ 02
+DESCRIPTION:Spend an evening with live swing-era music\, dancing and a
+  full big band. Bring a date\, meet friends or simply listen. No part
+ ner or previous dance experience required.\nDance 8:00 PM – 10:00 P
+ M · Beginner lesson 7:30 PM – 8:00 PM\nAdmission: Individual $8\; 
+ Couple $12\; Optional beginner lesson (per person) $2\nhttps://jazzho
+ usebigband.org/swing-dance-january-9-2027.html
+URL:https://jazzhousebigband.org/swing-dance-january-9-2027.html
+END:VEVENT
+END:VCALENDAR

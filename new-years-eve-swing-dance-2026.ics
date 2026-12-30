@@ -1,0 +1,22 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Jazz House Big Band//Public Events//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:2026-12-31@jazzhousebigband.org
+DTSTAMP:20261230T110000Z
+DTSTART:20270101T030000Z
+DTEND:20270101T070000Z
+SUMMARY:New Year's Eve Swing Dance
+LOCATION:Menan Town Hall\, 659 N 3550 E\, Menan\, ID 83434
+DESCRIPTION:Ring in 2027 with an evening of live swing music and danci
+ ng\, presented by Jazz House Big Band and East Idaho Community Big Ba
+ nd. Enjoy a chocolate fountain\, pizza and beverages. Bring the famil
+ y or a date!\n8:00 PM – Midnight\nAdmission: Individual $10\; Coupl
+ e $18\; Immediate family of 5 $45\; Immediate family of 6 $54\; Immed
+ iate family of 7 $63\nhttps://jazzhousebigband.org/new-years-eve-swin
+ g-dance-2026.html
+URL:https://jazzhousebigband.org/new-years-eve-swing-dance-2026.html
+END:VEVENT
+END:VCALENDAR

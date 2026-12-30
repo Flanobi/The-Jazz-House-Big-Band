@@ -10,7 +10,7 @@
 
   <meta
     name="description"
-    content="Jazz House Big Band brings timeless swing-era music to weddings, dances, concerts, community events, and special occasions throughout Eastern Idaho."
+    content="Experience live big band music and swing dancing in Idaho Falls and Eastern Idaho. Find the next dance, beginner lessons, concerts, and private event bookings."
   >
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -1046,6 +1046,13 @@
 
   </style>
   <link rel="stylesheet" href="header.css">
+  <link rel="stylesheet" href="audience.css">
+  <link rel="canonical" href="https://jazzhousebigband.org/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Jazz House Big Band | Live Music &amp; Swing Dancing">
+  <meta property="og:description" content="A great night out with an 18-piece live jazz orchestra in Eastern Idaho. Find the next dance and plan your visit.">
+  <meta property="og:image" content="https://jazzhousebigband.org/images/D901144B-7B05-40B8-B13D-2600A796BE0C.jpeg">
+  <meta property="og:url" content="https://jazzhousebigband.org/">
 </head>
 
 <body>
@@ -1097,31 +1104,33 @@
           </h1>
 
           <p class="hero-description">
-            Timeless big band music performed live for concerts, dances,
-            weddings, festivals, corporate events, and special occasions
-            throughout Eastern Idaho.
+            A night out with live swing music, dancing, and the sound of a full eighteen-piece jazz orchestra.
+            Bring a date, come with friends, or simply enjoy the music. No dance experience or partner required.
           </p>
 
           <div class="hero-actions">
-
-            <a href="contact.html#booking-form" class="button button-primary">
-              Book the Band
-            </a>
-
-            <a href="about.html" class="button button-secondary">
-              Discover Our Story
-            </a>
-
+            <a id="attendDanceLink" href="performances.html#next-event" class="button button-primary">Attend a Dance</a>
+            <a href="contact.html#booking-form" class="button button-secondary">Book the Band</a>
           </div>
+
+          <article class="audience-preview" id="homeNextEvent" aria-label="Next public performance">
+            <p class="audience-preview-label">Next Live Event</p>
+            <h2 class="audience-preview-title"><a id="homeNextTitle" href="performances.html#next-event">View Upcoming Performances</a></h2>
+            <p class="audience-preview-meta" id="homeNextDate">Live music and swing dancing in Eastern Idaho.</p>
+            <p class="audience-preview-meta" id="homeNextVenue"></p>
+            <p class="audience-preview-price" id="homeNextPrice"></p>
+            <p class="audience-preview-note" id="homeNextNote"></p>
+          </article>
 
         </div>
 
         <img
-  src="images/D901144B-7B05-40B8-B13D-2600A796BE0C.jpeg"
-  alt="Jazz House Big Band featured photo"
-  class="featured-photo"
->
-
+          src="images/D901144B-7B05-40B8-B13D-2600A796BE0C.jpeg"
+          alt="Jazz House Big Band musicians performing live on stage"
+          class="featured-photo"
+          width="1080" height="1080"
+        >
+      </div>
     </section>
 
     <section class="intro-strip">
@@ -1147,7 +1156,7 @@
 
     </section>
 
-    <section id="about" class="section about"> <section id="about" class="section about">
+    <section id="about" class="section about">
 
       <div class="container two-column">
 
@@ -1301,8 +1310,8 @@
             <li>Professional presentation and communication</li>
           </ul>
 
-          <a href="contact.html#booking-form" class="button button-primary">
-            Request Booking Information
+          <a href="performances.html#next-event" class="button button-primary">
+            See Upcoming Events
           </a>
 
         </div>
@@ -1439,6 +1448,7 @@
 
   </footer>
 
+  <script src="events.js"></script>
   <script>
     const menuButton = document.getElementById("menuButton");
     const navLinks = document.getElementById("navLinks");
@@ -1449,6 +1459,21 @@
       menuButton.setAttribute("aria-expanded", isOpen);
       menuButton.textContent = isOpen ? "✕" : "☰";
     });
+
+    if (window.JazzHouseEvents) {
+      const schedule = window.JazzHouseEvents;
+      const next = schedule.upcoming(1)[0];
+      if (next) {
+        const title = document.getElementById("homeNextTitle");
+        title.textContent = next.title + " →";
+        title.href = next.page;
+        document.getElementById("attendDanceLink").href = next.page;
+        document.getElementById("homeNextDate").textContent = schedule.formatDate(next.date) + " · " + next.time;
+        document.getElementById("homeNextVenue").textContent = next.venue + " · " + next.city;
+        document.getElementById("homeNextPrice").textContent = next.shortAdmission;
+        document.getElementById("homeNextNote").textContent = next.note || "";
+      }
+    }
   </script>
 
 </body>

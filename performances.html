@@ -28,8 +28,15 @@ footer{padding:65px 0 30px;background:#050505;border-top:1px solid var(--border)
 #monthly-dance{scroll-margin-top:84px}
 </style>
   <link rel="stylesheet" href="header.css">
+  <link rel="stylesheet" href="audience.css">
+  <link rel="canonical" href="https://jazzhousebigband.org/performances.html">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Upcoming Swing Dances &amp; Performances | Jazz House Big Band">
+  <meta property="og:description" content="Find your next night of live swing music and dancing in Eastern Idaho. Beginners, couples, friends and listeners are welcome.">
+  <meta property="og:image" content="https://jazzhousebigband.org/images/D901144B-7B05-40B8-B13D-2600A796BE0C.jpeg">
+  <meta property="og:url" content="https://jazzhousebigband.org/performances.html">
 </head>
-<body>
+<body class="performances-page">
 <header class="site-header">
 <div class="container nav">
 <a href="index.html" class="brand"><span class="brand-main">Jazz House</span><span class="brand-sub">Big Band</span></a>
@@ -51,53 +58,47 @@ footer{padding:65px 0 30px;background:#050505;border-top:1px solid var(--border)
 <div class="tags"><span>Concerts</span><span>•</span><span>Swing Dances</span><span>•</span><span>Festivals</span><span>•</span><span>Community Events</span></div>
 </div></section>
 
-<section class="section featured">
+<section class="section featured" id="next-event">
   <div class="container two-col">
     <div class="poster">
       <div>
-        <small>Featured Performance</small>
-        <h2>Monthly<br>Swing Dance</h2>
-        <em>First Saturday of Every Month</em>
+        <small>Next Live Event</small>
+        <h2 id="featuredPosterTitle">Live Swing Dance</h2>
+        <em id="featuredPosterDate">Eastern Idaho</em>
       </div>
     </div>
-
     <div>
-      <p class="eyebrow">Next Featured Event</p>
-      <h2 class="title">Swing Into Saturday</h2>
+      <p class="eyebrow">Plan Your Night Out</p>
+      <h2 class="title" id="featuredTitle">Swing Into Saturday</h2>
       <div class="line"></div>
-
-      <p class="intro">
-        Join Jazz House Big Band for an evening of live swing-era music,
-        dancing, and community. Experienced dancers and first-time guests
-        are all welcome.
-      </p>
-
+      <p class="intro" id="featuredDescription">Live big band music, real dancing, and a great evening out. First-time guests and experienced dancers are welcome.</p>
       <ul class="details">
-        <li><strong>Date</strong><span id="featuredDate">First Saturday of the Month</span></li>
-        <li><strong>Dance</strong>8:00 PM – 10:00 PM</li>
-        <li><strong>Venue</strong>American Legion</li>
-        <li><strong>Address</strong>485 Constitution Way, Idaho Falls, ID 83402</li>
-        <li><strong>Admission</strong>$8 Individual • $12 Couple</li>
+        <li><strong>Date</strong> <span id="featuredDate">See the schedule below</span></li>
+        <li><strong>Time</strong> <span id="featuredTime">Dance 8:00 PM – 10:00 PM</span></li>
+        <li><strong>Venue</strong> <span id="featuredVenue">American Legion</span></li>
+        <li><strong>Address</strong> <span id="featuredAddress">485 Constitution Way, Idaho Falls, ID 83402</span></li>
+        <li><strong>Admission</strong> <span id="featuredAdmission">$8 Individual • $12 Couple</span></li>
       </ul>
-
-      <a href="#monthly-dance" class="button primary">Event Details</a>
+      <p id="featuredNote" class="intro" style="color:var(--gold2);margin:0 0 1.2rem"></p>
+      <div class="audience-actions">
+        <a id="featuredDetails" href="#monthly-dance" class="button primary">Event Details</a>
+        <button id="shareFeatured" type="button" class="button secondary">Share Event</button>
+      </div>
     </div>
   </div>
 </section>
 
 <section class="section month"><div class="container">
 <p class="eyebrow">On the Schedule</p><h2 class="title">This Month at Jazz House</h2><div class="line"></div>
-<p class="intro">See where you can hear the band this month. New public performances will be added as they are announced.</p>
+<p class="intro">Find the remaining public events this month.</p>
 <div class="month-box"><div class="month-head"><h3 id="monthHeading">This Month</h3><span>Public Events</span></div>
-<div class="month-event"><div class="date"><b id="danceDay">—</b><span>Saturday</span></div>
-<div><h4>Monthly Swing Dance</h4><p>Live big band music, swing dancing, and a welcoming evening for dancers of every experience level.</p></div><a href="#monthly-dance" class="badge" aria-label="Recurring event: view monthly swing dance details">Recurring Event</a></div>
-<div class="month-event" id="additionalPerformances"><div class="date"><b>+</b><span>More</span></div>
-<div><h4>Additional Performances</h4><p>More concerts, festivals, and community appearances will be posted as dates are confirmed.</p></div><span class="badge">Check Back Soon</span></div>
-</div></div></section>
+<div id="monthEvents"><p class="audience-event-empty">See the upcoming events below.</p></div></div>
+</div></section>
 
 <section class="section dance" id="monthly-dance"><div class="container">
 <p class="eyebrow" style="color:#6b552f">Monthly Tradition</p><h2 class="title">The First Saturday Swing Dance</h2><div class="line"></div>
-<p class="intro">A recurring evening of live music and dancing presented by Jazz House Big Band every first Saturday of the month.</p>
+<p class="intro">A night out with live music and dancing, usually on the first Saturday of every month. Come with a date, bring friends, or simply enjoy the band. No experience or partner required.</p>
+<p class="audience-event-note" id="nextMonthlyDate">See the upcoming schedule for the next dance.</p>
 <div class="dance-card"><div class="dance-copy"><h3>Live Music.<br>Real Dancing.<br>Everyone Welcome.</h3>
 <p>Whether you have been swing dancing for years or have never stepped onto the dance floor before, this event is for you.</p>
 <p>Bring friends, meet new people, and enjoy the energy of a full live big band in a classic social-dance atmosphere.</p>
@@ -118,11 +119,11 @@ footer{padding:65px 0 30px;background:#050505;border-top:1px solid var(--border)
   is encouraged to join.
 </p>
 
-<a href="contact.html" class="button primary">Ask a Question</a>
+<div class="audience-actions"><a href="https://www.google.com/maps/dir/?api=1&amp;destination=American%20Legion%2C%20485%20Constitution%20Way%2C%20Idaho%20Falls%2C%20ID%2083402" target="_blank" rel="noopener noreferrer" class="button primary">Get Directions</a><a href="contact.html" class="button" style="color:var(--black);border-color:var(--black)">Ask a Question</a></div>
 </div>
 
 <div class="facts">
-  <div class="fact"><span>Schedule</span><strong>First Saturday Monthly</strong></div>
+  <div class="fact"><span>Schedule</span><strong id="monthlySchedule">Usually First Saturday Monthly</strong></div>
   <div class="fact"><span>Dance Lesson</span><strong>7:30 PM – 8:00 PM</strong></div>
   <div class="fact"><span>Dance Time</span><strong>8:00 PM – 10:00 PM</strong></div>
   <div class="fact"><span>Venue</span><strong>American Legion</strong></div>
@@ -135,30 +136,30 @@ footer{padding:65px 0 30px;background:#050505;border-top:1px solid var(--border)
 </div>
 </section>
 
-<section class="section upcoming"><div class="container">
+<section class="section upcoming" id="upcoming-events"><div class="container">
 <p class="eyebrow">Save the Date</p><h2 class="title">Upcoming Performances</h2><div class="line"></div>
-<p class="intro">Public events will appear here as dates, venues, and performance details are confirmed.</p>
+<p class="intro">Choose a date and view the details for your next night of live swing music.</p>
 <div class="event-list" id="eventList"></div>
 </div></section>
 
 <section class="section calendar"><div class="container">
 <p class="eyebrow">Plan Ahead</p><h2 class="title">Performance Calendar</h2><div class="line"></div>
 <p class="intro">Gold-marked dates indicate a scheduled Jazz House performance.</p>
-<div class="calendar-box"><div class="calendar-head"><h3 id="calendarTitle">Calendar</h3><span class="legend"><span class="dot"></span>Performance Date</span></div><div class="calendar-grid" id="calendarGrid"></div></div>
+<div class="calendar-box"><div class="calendar-head"><h3 id="calendarTitle">Calendar</h3><div class="audience-calendar-controls"><button id="calendarPrev" type="button" aria-label="Previous month">‹</button><button id="calendarNext" type="button" aria-label="Next month">›</button><span class="legend"><span class="dot"></span>Performance Date</span></div></div><div class="calendar-grid" id="calendarGrid"></div></div>
 </div></section>
 
 <section class="section past"><div class="container">
-<p class="eyebrow">From the Bandstand</p><h2 class="title">Past Performances</h2><div class="line"></div>
-<p class="intro">Highlights from previous concerts, dances, festivals, and community events will be added as the gallery grows.</p>
-<div class="past-grid"><article class="past-card"><div><h3>Community Concert</h3><p>Performance Highlight</p></div></article>
-<article class="past-card"><div><h3>Summer Celebration</h3><p>Performance Highlight</p></div></article>
-<article class="past-card"><div><h3>Holiday Swing</h3><p>Performance Highlight</p></div></article></div>
-</div></section>
+<p class="eyebrow">From the Bandstand</p><h2 class="title">Hear the Big Band Sound</h2><div class="line"></div>
+<p class="intro">A look at Jazz House performing live. Experience the sound for yourself at an upcoming dance.</p>
+<div class="audience-gallery-grid">
+<a class="audience-past-photo" href="gallery.html"><img src="images/D901144B-7B05-40B8-B13D-2600A796BE0C.jpeg" alt="Jazz House Big Band playing on stage" width="1080" height="1080" loading="lazy"><div><h3>On the Bandstand</h3><p>Live Performance</p></div></a>
+<a class="audience-past-photo" href="gallery.html"><img src="images/IMG_5957.jpeg" alt="Jazz House Big Band archive concert with vocalist" width="426" height="426" loading="lazy"><div><h3>From the Archive</h3><p>Performance History</p></div></a>
+</div><div class="audience-actions"><a href="gallery.html" class="button secondary">View Gallery</a></div></div></section>
 
 <section class="section follow"><div class="container">
 <p class="eyebrow">Stay Connected</p><h2 class="title">Never Miss a Performance</h2><div class="line" style="margin-left:auto;margin-right:auto"></div>
 <p class="intro">Follow Jazz House Big Band for performance announcements, schedule updates, rehearsal photos, and behind-the-scenes news.</p>
-<div class="buttons"><a href="https://www.facebook.com/JazzHouseBigBand/" target="_blank" rel="noopener" class="button primary">Facebook</a><a href="#" class="button secondary">Instagram Coming Soon</a></div>
+<div class="buttons"><a href="https://www.facebook.com/JazzHouseBigBand/" target="_blank" rel="noopener" class="button primary">Facebook</a></div>
 </div></section>
 
 <section class="book"><div class="container"><p class="eyebrow" style="color:#2a241d">Bring the Band to You</p><h2 class="title">Planning an Event?</h2>
@@ -171,72 +172,101 @@ footer{padding:65px 0 30px;background:#050505;border-top:1px solid var(--border)
 <div><h3>Connect</h3><ul class="footer-links"><li><a href="contact.html">Contact Us</a></li><li><a href="https://www.facebook.com/JazzHouseBigBand/" target="_blank" rel="noopener">Facebook</a></li><li><a href="https://wareingscholarship.org/" target="_blank" rel="noopener">Doug Wareing Scholarship</a></li></ul></div>
 </div><div class="copyright">© 2026 Jazz House Big Band. All rights reserved.</div></div></footer>
 
+<script src="events.js"></script>
 <script>
 const menuButton=document.getElementById("menuButton"),navLinks=document.getElementById("navLinks");
 menuButton.addEventListener("click",()=>{const isOpen=navLinks.classList.toggle("open");menuButton.setAttribute("aria-expanded",isOpen);menuButton.textContent=isOpen?"✕":"☰"});
 
-// Add one-time performances here. They appear in the event list and calendar.
-const specialEvents=[
-  {
-    title:"New Year's Eve Swing Dance",
-    date:"2026-12-31",
-    time:"8:00 PM – Midnight",
-    venue:"Menan Town Hall",
-    city:"Menan, Idaho",
-    admission:"$10 Individual · $18 Couple · Immediate family of 5: $45 · Family of 6: $54 · Family of 7: $63",
-    description:"A combined event featuring East Idaho Community Big Band and Jazz House Big Band. Enjoy live swing music and dancing, a chocolate fountain, pizza, and beverages. Bring the family or a date."
+if (window.JazzHouseEvents) {
+  const schedule=window.JazzHouseEvents;
+  const today=schedule.today(),current=schedule.parse(today);
+  const year=current.getUTCFullYear(),month=current.getUTCMonth();
+  const events=schedule.upcoming(6,today);
+  const next=events[0],nextMonthly=events.find(e=>e.recurring);
+  const text=(id,value)=>{document.getElementById(id).textContent=value;};
+  const detailLink=e=>e.page==="performances.html#monthly-dance"?"#monthly-dance":e.page;
+  function element(tag,cls,value) {
+    const node=document.createElement(tag);
+    if(cls)node.className=cls;
+    if(value)node.textContent=value;
+    return node;
   }
-];
-
-function monthlyDanceDate(year,month){
-  // January 2027 only: the dance is moved from January 2 to January 9.
-  if(year===2027&&month===0)return new Date(2027,0,9);
-  const d=new Date(year,month,1);
-  return new Date(year,month,1+(6-d.getDay()+7)%7);
-}
-function eventObject(date){
-  return{
-    title:"Monthly Swing Dance",
-    date:date.toISOString().slice(0,10),
-    time:"Dance 8:00 PM – 10:00 PM · Lesson 7:30 PM – 8:00 PM",
-    venue:"American Legion",
-    city:"Idaho Falls, Idaho",
-    admission:"$8 Individual · $12 Couple · Lesson $2 Per Person",
-    recurring:true
+  function eventLink(e,cls,label,href) {
+    const link=element("a",cls,label);
+    link.href=href||detailLink(e);
+    return link;
   }
+  if(next) {
+    text("featuredPosterTitle",next.title);
+    text("featuredPosterDate",schedule.formatShort(next.date));
+    text("featuredTitle",next.title);
+    text("featuredDescription",next.description);
+    text("featuredDate",schedule.formatDate(next.date));
+    text("featuredTime",next.time);
+    text("featuredVenue",next.venue);
+    text("featuredAddress",next.address);
+    text("featuredAdmission",next.admission);
+    text("featuredNote",next.note||"");
+    document.getElementById("featuredDetails").href=detailLink(next);
+    document.getElementById("shareFeatured").addEventListener("click",e=>schedule.share(next.page,e.currentTarget));
+  }
+  if(nextMonthly) {
+    text("nextMonthlyDate","Next monthly dance: "+schedule.formatDate(nextMonthly.date)+(nextMonthly.note?" — "+nextMonthly.note:""));
+    if(nextMonthly.note)text("monthlySchedule","January 9 · Usually First Saturday");
+  }
+  text("monthHeading",schedule.monthTitle(year,month));
+  const monthList=document.getElementById("monthEvents");
+  monthList.replaceChildren();
+  const thisMonth=schedule.forMonth(year,month).filter(e=>e.date>=today);
+  if(!thisMonth.length)monthList.appendChild(element("p","audience-event-empty","No more public events this month. See the upcoming schedule below."));
+  thisMonth.forEach(e=>{
+    const row=element("div","month-event");
+    const date=element("div","date");
+    date.append(element("b","",String(schedule.parse(e.date).getUTCDate())),element("span","",schedule.weekday(e.date)));
+    const body=element("div");
+    body.append(element("h4","",e.title),element("p","",e.time+" · "+e.venue+" · "+e.city),element("p","",e.admission));
+    if(e.note)body.append(element("p","",e.note));
+    row.append(date,body,eventLink(e,"badge",e.recurring?"Recurring Event":"Event Details",e.recurring?"#monthly-dance":e.page));
+    monthList.append(row);
+  });
+  const list=document.getElementById("eventList");
+  events.forEach(e=>{
+    const card=element("article","event-card");
+    const date=element("div","event-date");
+    date.append(element("strong","",schedule.formatShort(e.date)),element("span","",String(schedule.parse(e.date).getUTCFullYear())));
+    const body=element("div");
+    body.append(element("h3","",e.title),element("p","",e.time+" · "+e.venue+" · "+e.city),element("p","",e.admission));
+    if(e.note)body.append(element("p","",e.note));
+    card.append(date,body,eventLink(e,"button secondary","Details"));
+    list.append(card);
+  });
+
+  const grid=document.getElementById("calendarGrid");
+  const prev=document.getElementById("calendarPrev"),forward=document.getElementById("calendarNext");
+  let offset=0;
+  function renderCalendar(){
+    const start=new Date(Date.UTC(year,month+offset,1,12));
+    const y=start.getUTCFullYear(),m=start.getUTCMonth();
+    text("calendarTitle",schedule.monthTitle(y,m));
+    prev.disabled=offset===0;forward.disabled=offset===11;
+    grid.replaceChildren();
+    ["Sun","Mon","Tue","Wed","Thu","Fri","Sat"].forEach(n=>grid.append(element("div","day-name",n)));
+    const first=start.getUTCDay(),days=new Date(Date.UTC(y,m+1,0,12)).getUTCDate();
+    const marked=new Map(schedule.forMonth(y,m).map(e=>[schedule.parse(e.date).getUTCDate(),e]));
+    for(let i=0;i<first;i++)grid.append(element("div","day"));
+    for(let i=1;i<=days;i++){
+      const e=marked.get(i);
+      if(e&&e.date>=today){
+        const link=eventLink(e,"day event",String(i));
+        link.setAttribute("aria-label",schedule.formatDate(e.date)+": "+e.title);
+        grid.append(link);
+      }else grid.append(element("div","day"+(e?" event":""),String(i)));
+    }
+  }
+  prev.addEventListener("click",()=>{if(offset>0){offset--;renderCalendar();}});
+  forward.addEventListener("click",()=>{if(offset<11){offset++;renderCalendar();}});
+  renderCalendar();
 }
-const today=new Date(),year=today.getFullYear(),month=today.getMonth();
-let nextDance=monthlyDanceDate(year,month);
-if(nextDance<new Date(year,month,today.getDate()))nextDance=monthlyDanceDate(month===11?year+1:year,month===11?0:month+1);
-document.getElementById("featuredDate").textContent=nextDance.toLocaleDateString("en-US",{weekday:"long",month:"long",day:"numeric",year:"numeric"})+(nextDance.getFullYear()===2027&&nextDance.getMonth()===0?" (rescheduled from January 2)":"");
-document.getElementById("monthHeading").textContent=today.toLocaleDateString("en-US",{month:"long",year:"numeric"});
-document.getElementById("danceDay").textContent=monthlyDanceDate(year,month).getDate();
-
-// List special performances for the current month alongside the monthly dance.
-const additionalPerformances=document.getElementById("additionalPerformances");
-specialEvents.filter(e=>{
-  const d=new Date(e.date+"T12:00:00");
-  return d.getFullYear()===year&&d.getMonth()===month;
-}).sort((a,b)=>a.date.localeCompare(b.date)).forEach(e=>{
-  const d=new Date(e.date+"T12:00:00"),row=document.createElement("div");
-  row.className="month-event";
-  row.innerHTML=`<div class="date"><b>${d.getDate()}</b><span>${d.toLocaleDateString("en-US",{weekday:"long"})}</span></div><div><h4>${e.title}</h4><p>${e.time} · ${e.venue} · ${e.city}</p><p>${e.description||""}</p><p>${e.admission}</p></div><span class="badge">Special Event</span>`;
-  additionalPerformances.parentNode.insertBefore(row,additionalPerformances);
-});
-
-const recurring=[];
-for(let i=0;i<6;i++){const raw=month+i,y=year+Math.floor(raw/12),m=raw%12;recurring.push(eventObject(monthlyDanceDate(y,m)))}
-const events=[...recurring,...specialEvents].filter(e=>new Date(e.date+"T23:59:59")>=today).sort((a,b)=>new Date(a.date)-new Date(b.date));
-const list=document.getElementById("eventList");
-events.slice(0,6).forEach(e=>{const d=new Date(e.date+"T12:00:00"),card=document.createElement("article");card.className="event-card";card.innerHTML=`<div class="event-date"><strong>${d.toLocaleDateString("en-US",{month:"short",day:"numeric"})}</strong><span>${d.getFullYear()}</span></div><div><h3>${e.title}</h3><p>${e.time} · ${e.venue} · ${e.city}</p>${e.description?`<p>${e.description}</p>`:""}<p>${e.admission}</p></div><a href="${e.recurring?"#monthly-dance":"contact.html"}" class="button secondary">Details</a>`;list.appendChild(card)});
-
-const grid=document.getElementById("calendarGrid");
-document.getElementById("calendarTitle").textContent=new Date(year,month,1).toLocaleDateString("en-US",{month:"long",year:"numeric"});
-["Sun","Mon","Tue","Wed","Thu","Fri","Sat"].forEach(n=>{const x=document.createElement("div");x.className="day-name";x.textContent=n;grid.appendChild(x)});
-const first=new Date(year,month,1).getDay(),days=new Date(year,month+1,0).getDate(),marked=new Set([monthlyDanceDate(year,month).getDate()]);
-specialEvents.forEach(e=>{const d=new Date(e.date+"T12:00:00");if(d.getFullYear()===year&&d.getMonth()===month)marked.add(d.getDate())});
-for(let i=0;i<first;i++){const x=document.createElement("div");x.className="day";grid.appendChild(x)}
-for(let i=1;i<=days;i++){const x=document.createElement("div");x.className="day"+(marked.has(i)?" event":"");x.textContent=i;grid.appendChild(x)}
 </script>
 </body>
 </html>
